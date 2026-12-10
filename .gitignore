@@ -1,0 +1,39 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local secrets and personal data
+.env
+.env.*
+!.env.example
+data/history/
+data/brand_voice.json
+data/brand_voice.backup.json
+data/app_settings.json
+
+# Local logs, caches and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
