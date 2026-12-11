@@ -1,10 +1,11 @@
 [project]
 name = "ai-content-producer"
-version = "0.1.0"
-description = "Local AI content and Reels producer for personal blogging (Streamlit)."
+version = "0.2.0"
+description = "Local AI content and Reels producer with a voice-enabled AI assistant (Streamlit)."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "edge-tts>=7.4.2",
     "google-genai>=3.9.0",
     "jinja2>=3.1.6",
     "openai>=3.66.0",

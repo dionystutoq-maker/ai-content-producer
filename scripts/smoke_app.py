@@ -17,6 +17,7 @@ PAGES = [
     "views/brand_voice.py",
     "views/content_factory.py",
     "views/analyzer.py",
+    "views/assistant.py",
     "views/settings.py",
 ]
 

@@ -108,11 +108,33 @@ def test_analyzer() -> bool:
     return False
 
 
+def test_assistant() -> bool:
+    page = "views/assistant.py"
+    app = new_page(page)
+    app.chat_input[0].set_value("Где настройки?").run()
+    if fail(page, app, "chat"):
+        return True
+    messages = app.session_state["assistant_messages"]
+    if len(messages) < 2:
+        print("[FAIL] assistant did not answer")
+        return True
+    if "Настройки" not in messages[-1]["content"]:
+        print("[FAIL] assistant answer did not use the navigation scenario")
+        return True
+
+    app.audio_input[0].set_value(("voice.wav", b"RIFF-demo", "audio/wav")).run()
+    if fail(page, app, "demo voice"):
+        return True
+    print(f"[ OK ] {page} / demo chat answered ({len(messages)} messages)")
+    return False
+
+
 def main() -> int:
     failed = False
     failed |= test_brand_voice()
     failed |= test_content_factory()
     failed |= test_analyzer()
+    failed |= test_assistant()
     return 1 if failed else 0
 
 

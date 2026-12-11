@@ -18,6 +18,7 @@ TEXTS: dict[str, tuple[str, str]] = {
     "nav.brand_voice": ("Голос бренда", "Brand voice"),
     "nav.content_factory": ("Контент-завод", "Content factory"),
     "nav.analyzer": ("Анализатор", "Analyzer"),
+    "nav.assistant": ("AI-ассистент", "AI assistant"),
     "nav.settings": ("Настройки", "Settings"),
     # Sidebar
     "sidebar.language": ("Язык интерфейса", "Interface language"),
@@ -26,6 +27,7 @@ TEXTS: dict[str, tuple[str, str]] = {
     "sidebar.voice": ("Голос бренда", "Brand voice"),
     "sidebar.voice_saved": ("Профиль сохранён", "Profile saved"),
     "sidebar.voice_missing": ("Профиль не создан", "No profile yet"),
+    "sidebar.quick_title": ("Быстрые вопросы", "Quick questions"),
     "sidebar.settings": ("Настройки API", "API settings"),
     # Common
     "common.demo_note": (
@@ -68,7 +70,12 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Вставь удачный пост и цифры. Получи разбор триггеров и три идеи адаптации.",
         "Paste a successful post and its metrics. Get a trigger breakdown and three adaptation ideas.",
     ),
-    "home.card_settings_title": ("4. Подключение", "4. Connection"),
+    "home.card_assistant_title": ("4. AI-ассистент", "4. AI assistant"),
+    "home.card_assistant_text": (
+        "Чат с AI-продюсером: навигация по сайту, стратегия, голосовые вопросы и озвучка ответов.",
+        "Chat with an AI producer: app navigation, strategy, voice questions and spoken answers.",
+    ),
+    "home.card_settings_title": ("5. Подключение", "5. Connection"),
     "home.card_settings_text": (
         "OpenAI, OpenRouter или Gemini. Ключ хранится локально в .env, демо-режим работает без ключа.",
         "OpenAI, OpenRouter or Gemini. The key is stored locally in .env; demo mode works without one.",
@@ -259,6 +266,94 @@ TEXTS: dict[str, tuple[str, str]] = {
     "an.demo_note": (
         "Демо-разбор построен на твоём тексте и цифрах локальным шаблоном.",
         "This demo analysis is built from your text and numbers with a local template.",
+    ),
+    # AI assistant
+    "as.title": ("AI-ассистент", "AI assistant"),
+    "as.subtitle": (
+        "AI-продюсер и гид по приложению: персональные советы, навигация и голос.",
+        "AI producer and app guide: personal advice, navigation and voice.",
+    ),
+    "as.chat_placeholder": (
+        "Спроси про контент, стратегию или приложение…",
+        "Ask about content, strategy or the app…",
+    ),
+    "as.record": ("Голосовой вопрос", "Voice question"),
+    "as.record_help": (
+        "Запиши вопрос — распознаем через Whisper или Gemini.",
+        "Record a question — transcribed with Whisper or Gemini.",
+    ),
+    "as.tts": ("Озвучивать ответы голосом", "Speak answers aloud"),
+    "as.tts_help": (
+        "OpenAI TTS, при недоступности — edge-tts.",
+        "OpenAI TTS, with an edge-tts fallback.",
+    ),
+    "as.clear": ("Очистить диалог", "Clear chat"),
+    "as.cleared": ("История диалога очищена", "Chat history cleared"),
+    "as.thinking": ("AI-продюсер думает…", "The AI producer is thinking…"),
+    "as.transcribing": ("Распознаю запись…", "Transcribing the recording…"),
+    "as.demo_voice": (
+        "В демо-режиме голосовой ввод недоступен: для распознавания нужен OpenAI или Gemini. "
+        "Напиши вопрос текстом.",
+        "Voice input is unavailable in demo mode: transcription needs OpenAI or Gemini. "
+        "Type your question.",
+    ),
+    "as.stt_unavailable": (
+        "Голосовой ввод недоступен для выбранного провайдера. Переключись на OpenAI или Gemini.",
+        "Voice input is unavailable for the selected provider. Switch to OpenAI or Gemini.",
+    ),
+    "as.stt_failed": (
+        "Не удалось распознать запись: {detail}",
+        "Could not transcribe the recording: {detail}",
+    ),
+    "as.tts_generating": ("Озвучиваю ответ…", "Generating spoken audio…"),
+    "as.tts_failed": (
+        "Не удалось озвучить ответ: {detail}",
+        "Could not generate speech: {detail}",
+    ),
+    "as.tts_source": ("Озвучка: {source}", "Audio: {source}"),
+    "as.tts_source_openai": ("OpenAI TTS", "OpenAI TTS"),
+    "as.tts_source_edge": ("edge-tts", "edge-tts"),
+    "as.error_reply": (
+        "Не удалось получить ответ. Проверь ключ и подключение — или включи демо-режим.",
+        "Could not get an answer. Check the key and connection — or switch demo mode on.",
+    ),
+    "as.empty_title": ("С чего начать", "Where to start"),
+    "as.empty_text": (
+        "Спроси про навигацию, последний контент-пак или план на неделю. "
+        "Я вижу твой профиль стиля и последние генерации.",
+        "Ask about navigation, your latest content pack or a weekly plan. "
+        "I can see your brand voice and recent generations.",
+    ),
+    "as.context_title": ("Контекст агента", "Agent context"),
+    "as.context_voice": ("Голос бренда", "Brand voice"),
+    "as.context_content": ("Последний пак", "Latest pack"),
+    "as.context_analysis": ("Последний разбор", "Latest analysis"),
+    "as.context_yes": ("есть", "ready"),
+    "as.context_no": ("нет", "none"),
+    "as.quick_hooks": ("Идеи хуков для Reels", "Reels hook ideas"),
+    "as.quick_plan": ("План на неделю", "Plan my week"),
+    "as.quick_voice": ("Усилить голос бренда", "Sharpen my brand voice"),
+    "as.quick_nav": ("Где что находится?", "Where is everything?"),
+    "as.quick_last": ("Что улучшить в последнем паке?", "Improve the latest pack"),
+    "as.prompt_hooks": (
+        "Дай 5 идей хуков для Reels по моей теме",
+        "Give me 5 Reels hook ideas for my topic",
+    ),
+    "as.prompt_plan": (
+        "Собери план контента на неделю",
+        "Build my content plan for the week",
+    ),
+    "as.prompt_voice": (
+        "Как усилить голос бренда?",
+        "How can I sharpen my brand voice?",
+    ),
+    "as.prompt_nav": (
+        "Где что находится в приложении?",
+        "Where is everything in the app?",
+    ),
+    "as.prompt_last": (
+        "Что улучшить в последнем паке?",
+        "What should I improve in the latest pack?",
     ),
     # Settings
     "set.title": ("Настройки", "Settings"),

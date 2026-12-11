@@ -1,6 +1,6 @@
 import pytest
 
-from core.utils.text import parse_json_object, shorten
+from core.utils.text import parse_json_object, shorten, speech_text
 
 
 def test_parse_plain_json():
@@ -33,3 +33,19 @@ def test_shorten_cuts_at_word_boundary():
     assert result.endswith("…")
     assert text[len(result) - 1] == " "
     assert len(result) <= 32
+
+
+def test_speech_text_strips_markdown():
+    result = speech_text("## Заголовок\n\n**Жирный** и [ссылка](https://example.com)\n- пункт")
+    assert "Заголовок" in result
+    assert "Жирный" in result
+    assert "ссылка" in result
+    assert "##" not in result
+    assert "**" not in result
+    assert "https://" not in result
+
+
+def test_speech_text_respects_limit():
+    result = speech_text("слово " * 2000, limit=100)
+    assert len(result) <= 100
+    assert result.endswith("…")

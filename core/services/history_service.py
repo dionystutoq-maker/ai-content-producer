@@ -42,3 +42,12 @@ def list_recent(limit: int = 5) -> list[dict[str, Any]]:
         if isinstance(data, dict):
             entries.append(data)
     return entries
+
+
+def latest_entry(kind: str) -> dict[str, Any] | None:
+    """Return the newest saved entry of one kind: ``content`` or ``analysis``."""
+    for path in sorted(HISTORY_DIR.glob(f"*_{kind}.json"), reverse=True):
+        data = read_json(path)
+        if isinstance(data, dict) and data.get("kind") == kind:
+            return data
+    return None

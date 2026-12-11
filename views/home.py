@@ -11,6 +11,7 @@ cards = [
     ("🗣️", t("home.card_voice_title"), t("home.card_voice_text"), "views/brand_voice.py"),
     ("🏭", t("home.card_factory_title"), t("home.card_factory_text"), "views/content_factory.py"),
     ("🔍", t("home.card_analyzer_title"), t("home.card_analyzer_text"), "views/analyzer.py"),
+    ("🤖", t("home.card_assistant_title"), t("home.card_assistant_text"), "views/assistant.py"),
     ("⚙️", t("home.card_settings_title"), t("home.card_settings_text"), "views/settings.py"),
 ]
 

@@ -17,6 +17,7 @@ pages = [
     st.Page("views/brand_voice.py", title=t("nav.brand_voice"), icon="🗣️"),
     st.Page("views/content_factory.py", title=t("nav.content_factory"), icon="🏭"),
     st.Page("views/analyzer.py", title=t("nav.analyzer"), icon="🔍"),
+    st.Page("views/assistant.py", title=t("nav.assistant"), icon="🤖"),
     st.Page("views/settings.py", title=t("nav.settings"), icon="⚙️"),
 ]
 

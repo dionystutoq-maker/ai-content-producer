@@ -41,5 +41,18 @@ def render_sidebar() -> None:
 
         st.caption(f"{t('sidebar.voice')}: {t('sidebar.voice_saved') if load_brand_voice() else t('sidebar.voice_missing')}")
         st.divider()
+
+        with st.expander(t("sidebar.quick_title")):
+            quick_prompts = [
+                ("hooks", "as.quick_hooks", "as.prompt_hooks"),
+                ("plan", "as.quick_plan", "as.prompt_plan"),
+                ("nav", "as.quick_nav", "as.prompt_nav"),
+            ]
+            for key, label_key, prompt_key in quick_prompts:
+                if st.button(t(label_key), key=f"sidebar_quick_{key}", use_container_width=True):
+                    st.session_state["assistant_pending_prompt"] = t(prompt_key)
+                    st.switch_page("views/assistant.py")
+
+        st.page_link("views/assistant.py", label=t("nav.assistant"), icon="🤖")
         st.page_link("views/settings.py", label=t("sidebar.settings"), icon="⚙️")
-        st.caption("v0.1.0 · local")
+        st.caption("v0.2.0 · local")
