@@ -9,8 +9,10 @@ st.set_page_config(
 
 from core.i18n import init_lang, t  # noqa: E402
 from ui.sidebar import render_sidebar  # noqa: E402
+from ui.styles import inject_global_styles  # noqa: E402
 
 init_lang()
+inject_global_styles()
 
 pages = [
     st.Page("views/home.py", title=t("nav.home"), icon="🏠", default=True),

@@ -206,13 +206,12 @@ _init_state()
 with st.container(border=True):
     st.markdown(f"**{t('as.context_title')}**")
     _context_strip()
-    audio_col, toggle_col, clear_col = st.columns([2, 1, 1])
+    audio_col, clear_col = st.columns([4, 1])
     with audio_col:
         audio_value = st.audio_input(t("as.record"), help=t("as.record_help"), key="assistant_audio")
-    with toggle_col:
-        st.toggle(t("as.tts"), key="assistant_tts", help=t("as.tts_help"))
     with clear_col:
         _clear_chat()
+    st.toggle(t("as.tts"), key="assistant_tts", help=t("as.tts_help"))
 
 _consume_pending_prompt()
 _handle_audio(audio_value)

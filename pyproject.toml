@@ -1,6 +1,6 @@
 [project]
 name = "ai-content-producer"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local AI content and Reels producer with a voice-enabled AI assistant (Streamlit)."
 readme = "README.md"
 requires-python = ">=3.12"

@@ -10,7 +10,7 @@ from core.services import content_service
 from core.services.brand_voice_service import load_brand_voice
 from core.services.history_service import save_entry
 from core.utils.text import shorten
-from ui.components import demo_banner, download_text, handle_generation_error, page_header
+from ui.components import demo_banner, download_text, handle_generation_error, page_header, social_post_header
 
 
 def _persist(pack: ContentPack, request: ContentRequest) -> None:
@@ -86,9 +86,9 @@ def _render_result(pack: ContentPack, request: ContentRequest, voice) -> None:
         st.markdown(f"**{t('cf.cta_label')}:** {pack.reels.cta}")
 
     with tabs[2]:
-        st.markdown(f"### {t('cf.instagram')}")
+        social_post_header(t("cf.instagram"), "📸")
         st.code(pack.post.instagram, language=None)
-        st.markdown(f"### {t('cf.telegram')}")
+        social_post_header(t("cf.telegram"), "✈️")
         st.code(pack.post.telegram, language=None)
         st.caption(f"{t('cf.hashtags')}: {' '.join(pack.post.hashtags)}")
 
@@ -122,6 +122,7 @@ if voice is None:
 with st.form("content_factory_form"):
     idea = st.text_area(
         t("cf.idea"),
+        value=st.query_params.get("idea", ""),
         height=160,
         placeholder=t("cf.idea_placeholder"),
     )

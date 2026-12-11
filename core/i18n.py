@@ -47,6 +47,34 @@ TEXTS: dict[str, tuple[str, str]] = {
     "common.optional": ("необязательно", "optional"),
     "common.cancel": ("Отмена", "Cancel"),
     # Home
+    "home.hero_eyebrow": ("AI CONTENT STUDIO", "AI CONTENT STUDIO"),
+    "home.hero_title": (
+        "Студия контента, которая звучит как ты",
+        "A content studio that sounds like you",
+    ),
+    "home.hero_subtitle": (
+        "От сырой мысли до Reels, поста и карусели — в твоём стиле, с AI-продюсером рядом.",
+        "From a raw idea to a Reels script, post and carousel — in your voice, with an AI producer by your side.",
+    ),
+    "home.chips_title": ("Идеи для старта", "Ideas to start"),
+    "home.chip_1_label": ("Узкая аудитория", "Narrow audience"),
+    "home.chip_1_text": ("Почему экспертам выгодно писать для немногих", "Why experts should write for the few"),
+    "home.chip_1_idea": (
+        "Почему экспертам выгодно писать для узкой аудитории, а не для всех сразу",
+        "Why experts should write for a narrow audience instead of everyone",
+    ),
+    "home.chip_2_label": ("Охваты vs глубина", "Reach vs depth"),
+    "home.chip_2_text": ("История про отказ от погони за цифрами", "A story about stopping the chase for numbers"),
+    "home.chip_2_idea": (
+        "Почему я перестал гнаться за охватами и начал писать для ста человек",
+        "Why I stopped chasing reach and started writing for a hundred people",
+    ),
+    "home.chip_3_label": ("Система контента", "Content system"),
+    "home.chip_3_text": ("Как выпускать регулярно без выгорания", "How to publish consistently without burnout"),
+    "home.chip_3_idea": (
+        "Три шага, которые помогают регулярно выпускать контент без выгорания",
+        "Three steps that help you publish consistently without burnout",
+    ),
     "home.title": (
         "Студия контента, которая звучит как ты",
         "A content studio that sounds like you",
